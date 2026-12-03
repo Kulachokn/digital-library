@@ -18,7 +18,7 @@ def add_author():
 
     if request.method == "POST":
         name = request.form["name"]
-        birth_date = date.fromisoformat(request.form["birth_date"])
+        birth_date = date.fromisoformat(request.form["birthdate"])
 
         death_text = request.form["date_of_death"]
         date_of_death = None
@@ -35,6 +35,29 @@ def add_author():
         message = f"Author '{author.name}' was added successfully!"
 
     return render_template("add_author.html", message=message)
+
+
+@app.route("/add_book", methods=["GET", "POST"])
+def add_book():
+    message = None
+
+    if request.method == "POST":
+        book = Book(
+            isbn=request.form["isbn"],
+            title=request.form["title"],
+            publication_year=int(request.form["publication_year"]),
+            author_id=int(request.form["author_id"]),
+        )
+        db.session.add(book)
+        db.session.commit()
+        message = f"Book '{book.title}' was added successfully!"
+
+    authors = db.session.execute(
+        db.select(Author).order_by(Author.name)
+    ).scalars().all()
+
+    return render_template("add_book.html", authors=authors, message=message)
+
 
 # with app.app_context():
 #   db.create_all()
