@@ -6,11 +6,30 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 </head>
 <body>
+<h1>My Library</h1>
+
+{% set sort = request.args.get("sort", "title") %}
+
+<form action="/" method="GET">
+    <label for="sort">Sort by:</label>
+    <select id="sort" name="sort">
+        <option value="title" {{
+        "selected" if sort == "title" }}>Title</option>
+        <option value="author" {{
+        "selected" if sort == "author" }}>Author</option>
+    </select>
+    <button type="submit">Sort</button>
+</form>
 
 {% for book in books %}
-<div><h3>{{ book.title }}</h3>
+<div>
+    <img src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"
+         alt="Cover of {{ book.title }}">
+    <h3>{{ book.title }}</h3>
+    <p>{{ book.author.name }}</p>
 </div>
+{% else %}
+<p>No books yet.</p>
 {% endfor %}
-
 </body>
 </html>
