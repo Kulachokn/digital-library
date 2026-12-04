@@ -2,6 +2,7 @@ from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
 
+
 class Author(db.Model):
     __tablename__ = "authors"
 
@@ -15,6 +16,7 @@ class Author(db.Model):
 
     def __str__(self):
         return self.name
+
 
 class Book(db.Model):
     __tablename__ = "books"
