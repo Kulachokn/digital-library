@@ -12,9 +12,15 @@
     <input type="text" id="name" name="name" required><br><br>
 
     <label for="birthdate">Birthdate:</label>
-    <input type="date" id="birthdate" name="birthdate" required><br><br>
+    <!--    <input type="date" id="birthdate" name="birthdate" required><br><br>-->
+    <input type="text" id="birthdate" name="birthdate"
+           placeholder="YYYY-MM-DD" pattern="\d{4}-\d{2}-\d{2}"
+           title="Format: YYYY-MM-DD, e.g. 1871-02-25" required><br><br>
     <label for="date_of_death">Date of Death:</label>
-    <input type="date" id="date_of_death" name="date_of_death"><br><br>
+    <!--    <input type="date" id="date_of_death" name="date_of_death"><br><br>-->
+    <input type="text" id="date_of_death" name="date_of_death"
+           placeholder="YYYY-MM-DD" pattern="\d{4}-\d{2}-\d{2}"
+           title="Format: YYYY-MM-DD, e.g. 1913-08-01"><br><br>
     <input type="submit" value="Add Author">
 </form>
 

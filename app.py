@@ -35,23 +35,26 @@ def home():
 def add_author():
     message = None
 
-    if request.method == "POST":
-        name = request.form["name"]
-        birth_date = date.fromisoformat(request.form["birthdate"])
+    try:
+        if request.method == "POST":
+            name = request.form["name"]
+            birth_date = date.fromisoformat(request.form["birthdate"])
 
-        death_text = request.form["date_of_death"]
-        date_of_death = None
-        if death_text:
-            date_of_death = date.fromisoformat(death_text)
+            death_text = request.form["date_of_death"]
+            date_of_death = None
+            if death_text:
+                date_of_death = date.fromisoformat(death_text)
 
-        author = Author(
-            name=name,
-            birth_date=birth_date,
-            date_of_death=date_of_death,
-        )
-        db.session.add(author)
-        db.session.commit()
-        message = f"Author '{author.name}' was added successfully!"
+            author = Author(
+                name=name,
+                birth_date=birth_date,
+                date_of_death=date_of_death,
+            )
+            db.session.add(author)
+            db.session.commit()
+            message = f"Author '{author.name}' was added successfully!"
+    except ValueError:
+        message = "Invalid date. Please check the day and month."
 
     return render_template("add_author.html", message=message)
 
@@ -83,4 +86,5 @@ def add_book():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    #     app.run(debug=True)
+    app.run(debug=True, port=5001)

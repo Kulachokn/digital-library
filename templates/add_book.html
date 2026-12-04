@@ -18,7 +18,10 @@
     <input type="text" id="title" name="title" required><br><br>
 
     <label for="publication_year">Publication Year:</label>
-    <input type="number" id="publication_year" name="publication_year" required><br><br>
+    <!--    <input type="number" id="publication_year" name="publication_year" required><br><br>-->
+    <input type="text" id="publication_year" name="publication_year"
+           inputmode="numeric" pattern="\d{4}" maxlength="4"
+           placeholder="1957" title="Enter a 4-digit year, e.g. 1957" required><br><br>
 
     <label for="author_id">Author:</label>
     <select id="author_id" name="author_id" required>
